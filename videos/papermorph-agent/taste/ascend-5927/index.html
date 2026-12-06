@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从零开始理解 Agent · 第一期</title>
+<style>
+*{box-sizing:border-box}body{margin:32px auto;max-width:900px;padding:0 16px;background:#ecf3f6;color:#161d21;font:18px/1.6 sans-serif}video{width:100%;background:#192123}section{border:2px solid;border-radius:16px;padding:20px}ol{display:flex;gap:10px;list-style:none;padding:0}li{flex:1;text-align:center;padding:12px 2px;background:#b6dcf5;border-radius:8px}li:last-child{background:#ffe69b}button{font:inherit}small{display:block}
+</style><h1>从零开始理解 Agent · 第一期</h1><section><b>第二轮从哪里开始？</b><ol><li>读记录<small>上轮得到 42</small></li><li>写文件<small>count.txt ← 42</small></li><li>收回执<small>写入成功</small></li></ol><button id="go">重播图解</button> <button id="pause" disabled>暂停</button></section>
+<h2>完整视频</h2><video controls playsinline preload="metadata" src="../../exports/agent-01-illustrated.mp4"></video>
+<script>
+const nodes=[...document.querySelectorAll('li')],go=document.querySelector('#go'),pause=document.querySelector('#pause');let timer,n;
+function step(){nodes.forEach((el,i)=>el.style.visibility=i<=n?'visible':'hidden');if(n===2){clearInterval(timer);pause.disabled=true}}
+function run(){timer=setInterval(()=>{n++;step()},1100)}
+go.onclick=()=>{clearInterval(timer);n=matchMedia('(prefers-reduced-motion: reduce)').matches?2:0;pause.textContent='暂停';pause.disabled=n===2;step();if(n<2)run()};
+pause.onclick=()=>{if(pause.textContent==='暂停'){clearInterval(timer);pause.textContent='继续'}else{pause.textContent='暂停';run()}};
+</script></html>
