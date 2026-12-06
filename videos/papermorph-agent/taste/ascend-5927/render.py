@@ -3,6 +3,7 @@ from pathlib import Path
 from functools import lru_cache
 import math, os, re, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont
+from series_intro import title_frame
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parents[1] / "exports"
@@ -91,6 +92,12 @@ def render():
         for n,((a,i,msg),(b,_,__)) in enumerate(spans):
             frames=round(b*25)-round(a*25)
             if frames<=0: continue
+            if i==1:
+                for f in range(round(a*25),round(b*25)):
+                    frame=td/f"intro-{f}.png"
+                    title_frame(f/25,"01","模型怎样迈出第一步？",msg,font).save(frame)
+                    manifest += [f"file '{frame}'","duration 0.04"]
+                continue
             frame=td/f"{n}.png";draw(i,msg).save(frame)
             manifest += [f"file '{frame}'",f"duration {frames/25:.2f}"]
         listing=td/"frames.txt";listing.write_text("\n".join(manifest+[f"file '{frame}'"])+"\n")
